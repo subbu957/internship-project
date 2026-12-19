@@ -1,6 +1,21 @@
 # Cognifyz Technologies — Software Development Internship
 
-This repository contains all six Python tasks completed for the **Cognifyz Technologies Software Development Internship**, organized across **Level 1**, **Level 2**, and **Level 3**.
+This repository contains all six Python projects built for the **Cognifyz Technologies Software Development Internship**, progressing step-by-step from Python fundamentals (**Level 1**) to structured applications (**Level 2**) and persistent storage & interactive web scraping (**Level 3**).
+
+Each task folder includes its own source code, dedicated `README.md`, Mermaid workflow diagram, setup instructions, and sample output.
+
+---
+
+## Quick Summary
+
+| Level | Task | Project Name | Core Concepts & Libraries | Folder |
+|-------|------|--------------|---------------------------|--------|
+| Level 1 | Task 1 | Number Guessing Game | `random`, `while` loops, `if-elif-else`, input validation | [`Task_1_Text_Based_Game`](./Level_1/Task_1_Text_Based_Game/) |
+| Level 1 | Task 2 | Number Pattern Generator | Nested `for` loops, `range()`, modular functions | [`Task_2_Number_Patterns`](./Level_1/Task_2_Number_Patterns/) |
+| Level 2 | Task 3 | CRUD Task Manager | `Task` class, lists, in-memory CRUD, confirmation prompts | [`Task_3_CRUD_Task_Manager`](./Level_2/Task_3_CRUD_Task_Manager/) |
+| Level 2 | Task 4 | Temperature Converter | Conversion functions, `float` parsing, `try-except` | [`Task_4_Temperature_Converter`](./Level_2/Task_4_Temperature_Converter/) |
+| Level 3 | Task 5 | Persistent CRUD Task Manager | File I/O (`open`, `read`, `write`), `tasks.txt`, error handling | [`Task_5_Persistent_CRUD_Task_Manager`](./Level_3/Task_5_Persistent_CRUD_Task_Manager/) |
+| Level 3 | Task 6 | Interactive Website Data Scraper | `Requests`, `BeautifulSoup4`, `Pandas`, `Streamlit`, `robots.txt` | [`Task6_Web_Scraper`](./Level_3/Task6_Web_Scraper/) |
 
 ---
 
@@ -10,13 +25,28 @@ This repository contains all six Python tasks completed for the **Cognifyz Techn
 Cognifyz_Internship/
 ├── Level_1/
 │   ├── Task_1_Text_Based_Game/
+│   │   ├── game.py
+│   │   └── README.md
 │   └── Task_2_Number_Patterns/
+│       ├── number_patterns.py
+│       └── README.md
 ├── Level_2/
 │   ├── Task_3_CRUD_Task_Manager/
+│   │   ├── task_manager.py
+│   │   └── README.md
 │   └── Task_4_Temperature_Converter/
+│       ├── temperature_converter.py
+│       └── README.md
 ├── Level_3/
 │   ├── Task_5_Persistent_CRUD_Task_Manager/
+│   │   ├── task_manager.py
+│   │   ├── tasks.txt
+│   │   └── README.md
 │   └── Task6_Web_Scraper/
+│       ├── app.py
+│       ├── scraper.py
+│       ├── requirements.txt
+│       └── README.md
 ├── .gitignore
 └── README.md
 ```
@@ -47,13 +77,20 @@ flowchart LR
 
 ---
 
-## Tasks Overview
+## Detailed Project Information
 
 ### Level 1
 
 #### 1. Task 1 — Number Guessing Game
 - **Folder:** [`Level_1/Task_1_Text_Based_Game/`](./Level_1/Task_1_Text_Based_Game/)
-- **Overview:** A simple console game that generates a random number between `1` and `100`, gives the player up to `7` attempts with `"Too low!"` / `"Too high!"` hints, validates invalid inputs, reveals the number if chances run out, and asks to play again.
+- **Source & Docs:** [`game.py`](./Level_1/Task_1_Text_Based_Game/game.py) | [`README.md`](./Level_1/Task_1_Text_Based_Game/README.md)
+- **Objective:** Build an interactive terminal game using basic loops, conditionals, functions, and Python's `random` module.
+- **Key Features:**
+  - Picks a random secret number between `1` and `100`.
+  - Grants up to `7` attempts per round and displays remaining chances.
+  - Gives `"Too low!"` and `"Too high!"` hints and reveals the answer if all attempts are used.
+  - Validates non-numeric, blank, and out-of-range guesses without wasting an attempt.
+  - Supports replaying multiple rounds (`y`/`n`).
 - **How to run:**
   ```bash
   python Level_1/Task_1_Text_Based_Game/game.py
@@ -61,7 +98,12 @@ flowchart LR
 
 #### 2. Task 2 — Number Pattern Generator
 - **Folder:** [`Level_1/Task_2_Number_Patterns/`](./Level_1/Task_2_Number_Patterns/)
-- **Overview:** A menu-driven program using nested `for` loops and functions to generate five classic number patterns (Right Triangle, Inverted Right Triangle, Number Pyramid, Repeated Number Pattern, and Floyd's Triangle) for any positive row count.
+- **Source & Docs:** [`number_patterns.py`](./Level_1/Task_2_Number_Patterns/number_patterns.py) | [`README.md`](./Level_1/Task_2_Number_Patterns/README.md)
+- **Objective:** Practice nested `for` loops, `range()`, and modular function design through a menu-driven CLI.
+- **Key Features:**
+  - Generates five patterns: Right Triangle, Inverted Right Triangle, Number Pyramid, Repeated Number Pattern, and Floyd's Triangle.
+  - Validates menu selections (`1`–`6`) and requires a positive integer row count.
+  - Lets users generate multiple patterns with different row counts before exiting cleanly.
 - **How to run:**
   ```bash
   python Level_1/Task_2_Number_Patterns/number_patterns.py
@@ -73,7 +115,13 @@ flowchart LR
 
 #### 3. Task 3 — CRUD Task Manager
 - **Folder:** [`Level_2/Task_3_CRUD_Task_Manager/`](./Level_2/Task_3_CRUD_Task_Manager/)
-- **Overview:** An in-memory console task manager built with a `Task` class and Python lists supporting Add, View, Update (title, description, status), and Delete (with confirmation) operations along with unique IDs and input validation.
+- **Source & Docs:** [`task_manager.py`](./Level_2/Task_3_CRUD_Task_Manager/task_manager.py) | [`README.md`](./Level_2/Task_3_CRUD_Task_Manager/README.md)
+- **Objective:** Implement Create, Read, Update, and Delete (CRUD) operations using a simple `Task` class and Python lists without external storage.
+- **Key Features:**
+  - **Add:** Creates tasks with auto-incremented unique IDs and default `Pending` status.
+  - **View:** Displays formatted task records or an empty-list message.
+  - **Update:** Allows updating title, description, or status (`Pending`, `In Progress`, `Completed`) while letting users keep existing values.
+  - **Delete:** Confirms (`y`/`n`) before removing a task and handles invalid or missing task IDs cleanly.
 - **How to run:**
   ```bash
   python Level_2/Task_3_CRUD_Task_Manager/task_manager.py
@@ -81,7 +129,13 @@ flowchart LR
 
 #### 4. Task 4 — Temperature Converter
 - **Folder:** [`Level_2/Task_4_Temperature_Converter/`](./Level_2/Task_4_Temperature_Converter/)
-- **Overview:** A menu-driven converter between Celsius and Fahrenheit accepting both integer and decimal inputs, validating inputs with `try-except`, and displaying converted temperatures rounded to two decimal places.
+- **Source & Docs:** [`temperature_converter.py`](./Level_2/Task_4_Temperature_Converter/temperature_converter.py) | [`README.md`](./Level_2/Task_4_Temperature_Converter/README.md)
+- **Objective:** Build a repeatable unit conversion utility using clean helper functions and exception handling.
+- **Key Features:**
+  - Converts Celsius to Fahrenheit (`(C * 9 / 5) + 32`) and Fahrenheit to Celsius (`(F - 32) * 5 / 9`).
+  - Accepts integers, decimals, and negative values.
+  - Displays results formatted to two decimal places (`:.2f`).
+  - Handles invalid menu inputs and non-numeric temperature strings with `try-except ValueError`.
 - **How to run:**
   ```bash
   python Level_2/Task_4_Temperature_Converter/temperature_converter.py
@@ -93,7 +147,13 @@ flowchart LR
 
 #### 5. Task 5 — Persistent CRUD Task Manager (File I/O)
 - **Folder:** [`Level_3/Task_5_Persistent_CRUD_Task_Manager/`](./Level_3/Task_5_Persistent_CRUD_Task_Manager/)
-- **Overview:** Upgrades the CRUD Task Manager with permanent text-file storage (`tasks.txt`) using Python File I/O. Tasks load automatically on startup, auto-save on every add, update, or delete, preserve unique IDs across restarts, and handle missing, empty, invalid, or permission-restricted files safely.
+- **Source & Docs:** [`task_manager.py`](./Level_3/Task_5_Persistent_CRUD_Task_Manager/task_manager.py) | [`tasks.txt`](./Level_3/Task_5_Persistent_CRUD_Task_Manager/tasks.txt) | [`README.md`](./Level_3/Task_5_Persistent_CRUD_Task_Manager/README.md)
+- **Objective:** Upgrade Task 3 with permanent text-file persistence using Python File I/O (`open()`, `read()`, `write()`).
+- **Key Features:**
+  - Automatically loads existing tasks from `tasks.txt` on startup.
+  - Automatically saves changes to `tasks.txt` on every Add, Update, and Delete and displays confirmation.
+  - Preserves unique task IDs across program restarts (`max(existing IDs) + 1`).
+  - Safely handles `FileNotFoundError`, empty files, malformed/duplicate lines, and `PermissionError`.
 - **How to run:**
   ```bash
   python Level_3/Task_5_Persistent_CRUD_Task_Manager/task_manager.py
@@ -101,7 +161,13 @@ flowchart LR
 
 #### 6. Task 6 — Interactive Website Data Scraper
 - **Folder:** [`Level_3/Task6_Web_Scraper/`](./Level_3/Task6_Web_Scraper/)
-- **Overview:** A Streamlit web dashboard using **Requests**, **BeautifulSoup4**, and **Pandas** to fetch live HTML from publicly accessible URLs and extract website title, headings (`H1`–`H3`), paragraphs, hyperlinks, and image URLs. Includes summary metrics, sidebar navigation, filterable tables, CSV export, session scraping history, error handling, and `robots.txt` / rate-limit compliance.
+- **Source & Docs:** [`app.py`](./Level_3/Task6_Web_Scraper/app.py) | [`scraper.py`](./Level_3/Task6_Web_Scraper/scraper.py) | [`requirements.txt`](./Level_3/Task6_Web_Scraper/requirements.txt) | [`README.md`](./Level_3/Task6_Web_Scraper/README.md)
+- **Objective:** Fetch live HTML from publicly accessible websites and present structured insights in an interactive web dashboard.
+- **Key Features:**
+  - **Live Scraping:** Validates `http`/`https` URLs, checks `robots.txt` (`urllib.robotparser`), applies per-domain rate limiting (`1.0s`), fetches HTML via `Requests`, and parses content with `BeautifulSoup4`.
+  - **Extracted Data:** Website title, `H1`–`H3` headings, non-empty paragraphs with word counts, resolved hyperlinks (`Internal`/`External`), and image URLs with alt text.
+  - **Interactive Dashboard:** Sidebar navigation across sections, summary metrics (`st.metric`), filterable/searchable `Pandas` DataFrames, session scraping history, **Clear Results**, and full/per-section CSV download buttons.
+  - **Error Handling:** Clean UI feedback for invalid URLs, `robots.txt` restrictions, HTTP errors, connection errors, timeouts, and non-HTML content.
 - **How to run:**
   ```bash
   cd Level_3/Task6_Web_Scraper
@@ -111,7 +177,13 @@ flowchart LR
 
 ---
 
-## Requirements
+## Setup & Prerequisites
 
-- **Python 3.10+** (Tasks 1–5 use only the Python standard library)
-- **Task 6 dependencies:** listed in [`Level_3/Task6_Web_Scraper/requirements.txt`](./Level_3/Task6_Web_Scraper/requirements.txt) (`requests`, `beautifulsoup4`, `streamlit`, `pandas`)
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/subbu957/internship-project.git
+   cd internship-project
+   ```
+2. **Python version:** Python **3.10+** (tested on **Python 3.13.1**).
+   - **Tasks 1–5** require only the Python standard library.
+   - **Task 6** requires packages listed in [`Level_3/Task6_Web_Scraper/requirements.txt`](./Level_3/Task6_Web_Scraper/requirements.txt) (`requests`, `beautifulsoup4`, `streamlit`, `pandas`).
