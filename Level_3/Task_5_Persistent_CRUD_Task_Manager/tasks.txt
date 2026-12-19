@@ -1,0 +1,2 @@
+1|Prepare Internship Demo|Verify File I/O persistence|Pending
+2|python|learning|Pending
