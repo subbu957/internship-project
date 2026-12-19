@@ -30,6 +30,22 @@ This is a simple command-line Temperature Converter built in Python for **Level 
 
 - **Python 3** (standard built-in functions only; no external libraries)
 
+## How It Works
+
+```mermaid
+flowchart TD
+    Start["Start main()"] --> Menu["display_menu(): show options 1-3"]
+    Menu --> Choice{"User choice"}
+    Choice -- "1: C to F" --> GetC["get_valid_temperature(): parse float via try-except"]
+    GetC -- "ValueError" --> GetC
+    GetC -- "Valid float" --> CalcF["celsius_to_fahrenheit(): (C * 9 / 5) + 32"] --> PrintF["Print result with 2 decimals"] --> Menu
+    Choice -- "2: F to C" --> GetF["get_valid_temperature(): parse float via try-except"]
+    GetF -- "ValueError" --> GetF
+    GetF -- "Valid float" --> CalcC["fahrenheit_to_celsius(): (F - 32) * 5 / 9"] --> PrintC["Print result with 2 decimals"] --> Menu
+    Choice -- "3: Exit" --> Exit["Print Goodbye and exit"]
+    Choice -- "Other" --> Err["Print invalid choice"] --> Menu
+```
+
 ## How to Run the Program
 
 1. Make sure Python 3 is installed (`python --version`).

@@ -25,6 +25,27 @@ This is a simple terminal-based Number Guessing Game built in Python as part of 
 - Reveals the correct number if all 7 attempts are used.
 - Asks the player whether they want to play another round (`y`/`n`).
 
+## How It Works
+
+```mermaid
+flowchart TD
+    Start["Start main()"] --> Init["Pick secret_number (1 to 100) and set max_attempts = 7"]
+    Init --> CheckAttempts{"More attempts remaining?"}
+    CheckAttempts -- "No" --> GameOver["Display Game Over and reveal secret_number"]
+    CheckAttempts -- "Yes" --> GetGuess["get_valid_guess(): validate whole number (1 to 100)"]
+    GetGuess -- "Invalid or out of range" --> GetGuess
+    GetGuess -- "Valid guess" --> Compare{"Compare guess vs secret_number"}
+    Compare -- "Lower" --> TooLow["Print Too low! and remaining chances"]
+    Compare -- "Higher" --> TooHigh["Print Too high! and remaining chances"]
+    Compare -- "Equal" --> Win["Print Congratulations and attempts used"]
+    TooLow --> CheckAttempts
+    TooHigh --> CheckAttempts
+    Win --> PlayAgain["ask_play_again() (y or n)"]
+    GameOver --> PlayAgain
+    PlayAgain -- "y or yes" --> Init
+    PlayAgain -- "n or no" --> End["Print Goodbye and exit"]
+```
+
 ## How to Run the Program
 
 1. Make sure Python 3 is installed on your computer (`python --version`).

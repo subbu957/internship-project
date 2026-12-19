@@ -32,6 +32,29 @@ This is a menu-driven Python program created for **Level 1 - Task 2** of the Cog
 - **Exception Handling:** `try` / `except ValueError` to catch non-integer row inputs
 - **Formatted Output:** `print(..., end=" ")` and `print()` to control spacing and line breaks
 
+## How It Works
+
+```mermaid
+flowchart TD
+    Start["Start main()"] --> Menu["display_menu(): show options 1-6"]
+    Menu --> Choice{"User choice"}
+    Choice -- "6" --> Exit["Print Goodbye and exit loop"]
+    Choice -- "Invalid" --> ErrChoice["Print invalid choice message"] --> Menu
+    Choice -- "1 to 5" --> Rows["get_valid_rows(): validate positive integer greater than 0"]
+    Rows -- "Invalid" --> Rows
+    Rows -- "Valid" --> Dispatch{"Match selected pattern"}
+    Dispatch -- "1" --> P1["print_right_triangle(rows)"]
+    Dispatch -- "2" --> P2["print_inverted_right_triangle(rows)"]
+    Dispatch -- "3" --> P3["print_number_pyramid(rows)"]
+    Dispatch -- "4" --> P4["print_repeated_number_pattern(rows)"]
+    Dispatch -- "5" --> P5["print_floyds_triangle(rows)"]
+    P1 --> Menu
+    P2 --> Menu
+    P3 --> Menu
+    P4 --> Menu
+    P5 --> Menu
+```
+
 ## How to Execute the Program
 
 1. Ensure Python 3 is installed (`python --version`).

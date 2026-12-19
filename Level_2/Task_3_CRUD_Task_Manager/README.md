@@ -29,6 +29,34 @@ This is a simple command-line Task Manager application built with Python for **L
 - Option to keep existing fields unchanged while updating a task.
 - Confirmation prompt before deleting a task.
 
+## How It Works
+
+```mermaid
+flowchart TD
+    Start["Start main(): initialize empty tasks list and next_id = 1"] --> Menu["display_menu(): show options 1 to 5"]
+    Menu --> Choice{"Menu choice"}
+    Choice -- "1: Add" --> Add["add_task(): validate title, create Task(Pending), increment next_id"]
+    Choice -- "2: View" --> View["view_tasks(): print all tasks or empty message"]
+    Choice -- "3: Update" --> FindU{"find_task_by_id()"}
+    FindU -- "Not found" --> NotFoundU["Print task not found"]
+    FindU -- "Found" --> DoUpdate["Update title, description, and status (1 to 4)"]
+    Choice -- "4: Delete" --> FindD{"find_task_by_id()"}
+    FindD -- "Not found" --> NotFoundD["Print task not found"]
+    FindD -- "Found" --> Confirm{"Confirm delete? (y or n)"}
+    Confirm -- "y" --> Remove["tasks.remove(task)"]
+    Confirm -- "n" --> Cancel["Cancel deletion"]
+    Choice -- "5: Exit" --> Exit["Print Goodbye and exit"]
+    Choice -- "Other" --> Invalid["Print invalid choice"]
+    Add --> Menu
+    View --> Menu
+    NotFoundU --> Menu
+    DoUpdate --> Menu
+    NotFoundD --> Menu
+    Remove --> Menu
+    Cancel --> Menu
+    Invalid --> Menu
+```
+
 ## How to Run the Program
 
 1. Make sure Python 3 is installed (`python --version`).

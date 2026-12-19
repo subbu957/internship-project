@@ -45,6 +45,21 @@ Level_3/Task6_Web_Scraper/
   - Handles HTTP errors (`404`, `403`, `500`, etc.), connection failures, request timeouts, and non-HTML responses.
   - Enforces a 1-second minimum delay per domain to respect rate limits.
 
+## How It Works
+
+```mermaid
+flowchart TD
+    UI["User enters URL and clicks Start Scraping (app.py)"] --> Validate["validate_url(): check http or https and hostname"]
+    Validate -- "Invalid URL" --> Err["Raise ScraperError, show st.error, and log history"]
+    Validate -- "Valid" --> Robots["check_robots_txt(): fetch and check robots.txt"]
+    Robots -- "Disallowed or 401/403" --> Err
+    Robots -- "Allowed" --> Rate["enforce_rate_limit(): 1s per-domain cooldown"]
+    Rate --> Fetch["requests.get(url): check HTTP status and HTML Content-Type"]
+    Fetch -- "Timeout, HTTP, or Connection Error" --> Err
+    Fetch -- "200 HTML" --> Parse["parse_html() with BeautifulSoup: title, H1-H3, paragraphs, links, images"]
+    Parse --> Render["Display metrics, filterable Pandas tables, session history, and CSV download"]
+```
+
 ## Installation Instructions
 
 1. Ensure **Python 3.10+** is installed (`python --version`).

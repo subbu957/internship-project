@@ -23,6 +23,30 @@ Cognifyz_Internship/
 
 ---
 
+## Internship Architecture Overview
+
+```mermaid
+flowchart LR
+    subgraph L1["Level 1: Core Python Logic"]
+        T1["Task 1: Number Guessing Game (random, while, if-elif-else)"]
+        T2["Task 2: Number Pattern Generator (nested for loops, functions)"]
+    end
+
+    subgraph L2["Level 2: Structured Programs"]
+        T3["Task 3: CRUD Task Manager (Task class, lists, menu CRUD)"]
+        T4["Task 4: Temperature Converter (math functions, float try-except)"]
+    end
+
+    subgraph L3["Level 3: Persistence & Web Apps"]
+        T5["Task 5: Persistent Task Manager (upgrades Task 3 with tasks.txt File I/O)"]
+        T6["Task 6: Interactive Web Scraper (Requests, BeautifulSoup4, Pandas, Streamlit)"]
+    end
+
+    T1 --> T2 --> T3 --> T4 --> T5 --> T6
+```
+
+---
+
 ## Tasks Overview
 
 ### Level 1

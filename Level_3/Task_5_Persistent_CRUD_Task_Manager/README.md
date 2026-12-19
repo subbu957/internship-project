@@ -35,6 +35,24 @@ Each task is stored on its own line using `|` as a separator:
 
 `tasks.txt` is automatically created in the same folder as `task_manager.py` the first time a task is saved.
 
+## How It Works
+
+```mermaid
+flowchart TD
+    Start["Start main()"] --> Load["load_tasks(): read tasks.txt"]
+    Load --> LoadCheck{"File status"}
+    LoadCheck -- "Missing, empty, or permission error" --> Empty["Start with empty list and next_id = 1"]
+    LoadCheck -- "Valid lines" --> Parse["Parse id, title, description, status and set next_id = max(id) + 1"]
+    Empty --> Menu["display_menu(): options 1 to 5"]
+    Parse --> Menu
+    Menu --> Action{"User choice"}
+    Action -- "1: Add" --> Add["add_task() saves tasks.txt"] --> Menu
+    Action -- "2: View" --> View["view_tasks() displays tasks"] --> Menu
+    Action -- "3: Update" --> Update["update_task() saves tasks.txt"] --> Menu
+    Action -- "4: Delete" --> Delete["delete_task() after confirm saves tasks.txt"] --> Menu
+    Action -- "5: Exit" --> End["Exit cleanly"]
+```
+
 ## How to Run the Program
 
 ### Option 1: Using the Terminal
